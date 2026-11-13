@@ -1,0 +1,12 @@
+name: CI Check
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  process-workflow:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout code
+        run: echo "setup complete"
