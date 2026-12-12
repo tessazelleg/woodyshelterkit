@@ -37,6 +37,18 @@ void digit_sum() {
     (void)total;
 }
 
+void text_length() {
+    std::string text = "cascade";
+    std::size_t n = text.size();
+    (void)n;
+}
+
+void product_range() {
+    int acc = 1;
+    for (int i = 1; i <= 5; ++i) acc *= i;
+    (void)acc;
+}
+
 extern "C" int subtle_harbor();
 extern "C" void lucid_lantern();
 extern "C" void swift_ember();
@@ -47,8 +59,11 @@ int main() {
     vector_max();
     count_zeros();
     digit_sum();
+    text_length();
+    product_range();
     lucid_lantern();
     swift_ember();
     swift_bridge();
+    return subtle_harbor();
     return subtle_harbor();
 }
