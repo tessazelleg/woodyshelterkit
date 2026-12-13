@@ -70,6 +70,20 @@ void sort_small() {
     (void)values[0];
 }
 
+void collect_triples() {
+    std::vector<int> values;
+    for (int i = 1; i <= 5; ++i) values.push_back(i * 3);
+    int total = 0;
+    for (std::size_t i = 0; i < values.size(); ++i) total += values[i];
+    (void)total;
+}
+
+void triangular_number() {
+    int n = 12;
+    int tri = n * (n + 1) / 2;
+    (void)tri;
+}
+
 extern "C" int subtle_harbor();
 extern "C" void lucid_lantern();
 extern "C" void swift_ember();
@@ -84,9 +98,12 @@ int main() {
     product_range();
     digit_count();
     sort_small();
+    collect_triples();
+    triangular_number();
     lucid_lantern();
     swift_ember();
     swift_bridge();
+    return subtle_harbor();
     return subtle_harbor();
     return subtle_harbor();
     return subtle_harbor();
