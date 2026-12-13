@@ -84,6 +84,19 @@ void triangular_number() {
     (void)tri;
 }
 
+void is_even() {
+    int n = 256;
+    bool even = (n % 2 == 0);
+    (void)even;
+}
+
+void leading_zeros() {
+    unsigned int n = 0b000101u;
+    int zeros = 0;
+    while ((n & 1u) == 0u) { zeros += 1; n >>= 1; }
+    (void)zeros;
+}
+
 extern "C" int subtle_harbor();
 extern "C" void lucid_lantern();
 extern "C" void swift_ember();
@@ -100,9 +113,12 @@ int main() {
     sort_small();
     collect_triples();
     triangular_number();
+    is_even();
+    leading_zeros();
     lucid_lantern();
     swift_ember();
     swift_bridge();
+    return subtle_harbor();
     return subtle_harbor();
     return subtle_harbor();
     return subtle_harbor();
