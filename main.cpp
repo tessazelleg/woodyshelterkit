@@ -20,13 +20,6 @@ void vector_max() {
     (void)best;
 }
 
-void count_zeros() {
-    int n = 102030;
-    int zeros = 0;
-    while (n > 0) { if (n % 10 == 0) zeros += 1; n /= 10; }
-    (void)zeros;
-}
-
 void digit_sum() {
     int n = 9081;
     int total = 0;
@@ -98,14 +91,14 @@ void leading_zeros() {
 }
 
 extern "C" int subtle_harbor();
-extern "C" void lucid_lantern();
-extern "C" void swift_ember();
-extern "C" void swift_bridge();
+extern "C" void silver_summit();
+extern "C" void calm_thorn();
+extern "C" void vivid_willow();
+extern "C" void gentle_fjord();
 
 int main() {
     average_values();
     vector_max();
-    count_zeros();
     digit_sum();
     text_length();
     product_range();
@@ -115,12 +108,9 @@ int main() {
     triangular_number();
     is_even();
     leading_zeros();
-    lucid_lantern();
-    swift_ember();
-    swift_bridge();
-    return subtle_harbor();
-    return subtle_harbor();
-    return subtle_harbor();
-    return subtle_harbor();
+    silver_summit();
+    calm_thorn();
+    vivid_willow();
+    gentle_fjord();
     return subtle_harbor();
 }
