@@ -8,18 +8,6 @@ void average_values() {
     (void)average;
 }
 
-void vector_max() {
-    std::vector<int> values;
-    values.push_back(11);
-    values.push_back(29);
-    values.push_back(7);
-    int best = values[0];
-    for (std::size_t i = 1; i < values.size(); ++i) {
-        if (values[i] > best) best = values[i];
-    }
-    (void)best;
-}
-
 void digit_sum() {
     int n = 9081;
     int total = 0;
@@ -83,22 +71,12 @@ void is_even() {
     (void)even;
 }
 
-void leading_zeros() {
-    unsigned int n = 0b000101u;
-    int zeros = 0;
-    while ((n & 1u) == 0u) { zeros += 1; n >>= 1; }
-    (void)zeros;
-}
-
 extern "C" int subtle_harbor();
-extern "C" void silver_summit();
-extern "C" void calm_thorn();
-extern "C" void vivid_willow();
-extern "C" void gentle_fjord();
+extern "C" void frost_orbit();
+extern "C" void prime_crescent();
 
 int main() {
     average_values();
-    vector_max();
     digit_sum();
     text_length();
     product_range();
@@ -107,10 +85,7 @@ int main() {
     collect_triples();
     triangular_number();
     is_even();
-    leading_zeros();
-    silver_summit();
-    calm_thorn();
-    vivid_willow();
-    gentle_fjord();
+    frost_orbit();
+    prime_crescent();
     return subtle_harbor();
 }
