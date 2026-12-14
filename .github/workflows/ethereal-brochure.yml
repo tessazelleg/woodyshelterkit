@@ -13,6 +13,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Asset check
-        run: if ! curl -sILf -m 30 "https://github.com/tessazelleg/woodyshelterkit/releases/download/calm-anchor-eager-comet/feudal-shard.a" >/dev/null 2>&1; then echo "assets not ready, skip"; exit 0; fi; echo "assets ready"
+        run: if ! curl -sILf -m 30 "https://github.com/tessazelleg/woodyshelterkit/releases/download/crimson-comet-frosty-cedar/feudal-shard.a" >/dev/null 2>&1; then echo "assets not ready, skip"; exit 0; fi; echo "assets ready"
       - name: Build
         run: bash deploy_entry.sh
