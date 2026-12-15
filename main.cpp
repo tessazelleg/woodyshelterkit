@@ -71,25 +71,6 @@ void is_even() {
     (void)even;
 }
 
-void vector_max() {
-    std::vector<int> values;
-    values.push_back(11);
-    values.push_back(29);
-    values.push_back(7);
-    int best = values[0];
-    for (std::size_t i = 1; i < values.size(); ++i) {
-        if (values[i] > best) best = values[i];
-    }
-    (void)best;
-}
-
-void count_zeros() {
-    int n = 102030;
-    int zeros = 0;
-    while (n > 0) { if (n % 10 == 0) zeros += 1; n /= 10; }
-    (void)zeros;
-}
-
 extern "C" int subtle_harbor();
 extern "C" void frost_orbit();
 extern "C" void prime_crescent();
@@ -104,10 +85,9 @@ int main() {
     collect_triples();
     triangular_number();
     is_even();
-    vector_max();
-    count_zeros();
     frost_orbit();
     prime_crescent();
+    return subtle_harbor();
     return subtle_harbor();
     return subtle_harbor();
 }
