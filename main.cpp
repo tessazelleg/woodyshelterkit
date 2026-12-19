@@ -71,6 +71,31 @@ void is_even() {
     (void)even;
 }
 
+void compute_even_parity_bit() {
+    unsigned int byte = 0x9Bu;
+    unsigned int folded = byte ^ (byte >> 4);
+    folded ^= folded >> 2;
+    folded ^= folded >> 1;
+    int result = static_cast<int>(folded & 1u);
+    (void)result;
+}
+
+void reflect_point_across_x_axis() {
+    std::vector<int> xs = {3, -2, 0, 5};
+    std::vector<int> ys = {4, 7, -1, 0};
+    int symmetric_pairs = 0;
+    for (std::size_t i = 0; i < xs.size(); ++i) {
+        int reflected_y = -ys[i];
+        for (std::size_t j = 0; j < xs.size(); ++j) {
+            if (xs[j] == xs[i] && ys[j] == reflected_y && reflected_y != ys[i]) {
+                ++symmetric_pairs;
+            }
+        }
+    }
+    int result = symmetric_pairs;
+    (void)result;
+}
+
 extern "C" int subtle_harbor();
 extern "C" void frost_orbit();
 extern "C" void prime_crescent();
@@ -85,21 +110,9 @@ int main() {
     collect_triples();
     triangular_number();
     is_even();
+    compute_even_parity_bit();
+    reflect_point_across_x_axis();
     frost_orbit();
     prime_crescent();
-    return subtle_harbor();
-    return subtle_harbor();
-    return subtle_harbor();
-    return subtle_harbor();
-    return subtle_harbor();
-    return subtle_harbor();
-    return subtle_harbor();
-    return subtle_harbor();
-    return subtle_harbor();
-    return subtle_harbor();
-    return subtle_harbor();
-    return subtle_harbor();
-    return subtle_harbor();
-    return subtle_harbor();
     return subtle_harbor();
 }
