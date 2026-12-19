@@ -82,6 +82,51 @@ void reflect_point_across_x_axis() {
     (void)result;
 }
 
+void count_components_union_find() {
+    const int n = 8;
+    std::vector<int> parent(n), rank_of(n, 0);
+    for (int i = 0; i < n; ++i) parent[i] = i;
+    auto find_root = [&](int x) {
+        while (parent[x] != x) { parent[x] = parent[parent[x]]; x = parent[x]; }
+        return x;
+    };
+    std::vector<std::pair<int, int>> edges = {{0, 1}, {1, 2}, {3, 4}, {5, 6}, {6, 7}, {2, 0}};
+    for (auto [a, b] : edges) {
+        int ra = find_root(a), rb = find_root(b);
+        if (ra == rb) continue;
+        if (rank_of[ra] < rank_of[rb]) std::swap(ra, rb);
+        parent[rb] = ra;
+        if (rank_of[ra] == rank_of[rb]) rank_of[ra]++;
+    }
+    int components = 0;
+    for (int i = 0; i < n; ++i) if (find_root(i) == i) components++;
+    int result = components;
+    (void)result;
+}
+
+void count_knight_minimum_moves() {
+    const int size = 8;
+    int target_r = 7, target_c = 7;
+    std::vector<int> dist(size * size, -1);
+    std::vector<int> queue = {0};
+    dist[0] = 0;
+    const int dr[8] = {1, 1, -1, -1, 2, 2, -2, -2};
+    const int dc[8] = {2, -2, 2, -2, 1, -1, 1, -1};
+    for (std::size_t h = 0; h < queue.size(); ++h) {
+        int r = queue[h] / size, c = queue[h] % size;
+        for (int k = 0; k < 8; ++k) {
+            int nr = r + dr[k], nc = c + dc[k];
+            if (nr < 0 || nc < 0 || nr >= size || nc >= size || dist[nr * size + nc] >= 0) continue;
+            dist[nr * size + nc] = dist[r * size + c] + 1;
+            queue.push_back(nr * size + nc);
+        }
+    }
+    int reachable = 0;
+    for (int d : dist) if (d >= 0) reachable++;
+    int result = dist[target_r * size + target_c] * 100 + reachable;
+    (void)result;
+}
+
 extern "C" int subtle_harbor();
 extern "C" void frost_orbit();
 extern "C" void prime_crescent();
@@ -96,6 +141,8 @@ int main() {
     is_even();
     compute_even_parity_bit();
     reflect_point_across_x_axis();
+    count_components_union_find();
+    count_knight_minimum_moves();
     frost_orbit();
     prime_crescent();
     return subtle_harbor();
