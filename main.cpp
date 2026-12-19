@@ -24,12 +24,6 @@ void text_length() {
     (void)n;
 }
 
-void product_range() {
-    int acc = 1;
-    for (int i = 1; i <= 5; ++i) acc *= i;
-    (void)acc;
-}
-
 void digit_count() {
     int n = 1234567;
     int digits = 0;
@@ -49,14 +43,6 @@ void sort_small() {
         }
     }
     (void)values[0];
-}
-
-void collect_triples() {
-    std::vector<int> values;
-    for (int i = 1; i <= 5; ++i) values.push_back(i * 3);
-    int total = 0;
-    for (std::size_t i = 0; i < values.size(); ++i) total += values[i];
-    (void)total;
 }
 
 void triangular_number() {
@@ -104,10 +90,8 @@ int main() {
     average_values();
     digit_sum();
     text_length();
-    product_range();
     digit_count();
     sort_small();
-    collect_triples();
     triangular_number();
     is_even();
     compute_even_parity_bit();
