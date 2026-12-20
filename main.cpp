@@ -127,6 +127,29 @@ void count_knight_minimum_moves() {
     (void)result;
 }
 
+void hash_djb2_string() {
+    std::string text = "hello world";
+    unsigned int hash = 5381u;
+    for (char ch : text) {
+        hash = hash * 33u + static_cast<unsigned char>(ch);
+    }
+    unsigned int result = hash;
+    (void)result;
+}
+
+void multiply_carryless_gf2() {
+    unsigned int a = 0b1011u;
+    unsigned int b = 0b1101u;
+    unsigned int product = 0u;
+    for (unsigned int bit = 0; bit < 16u; ++bit) {
+        if ((b >> bit) & 1u) {
+            product ^= a << bit;
+        }
+    }
+    unsigned int result = product;
+    (void)result;
+}
+
 extern "C" int subtle_harbor();
 extern "C" void frost_orbit();
 extern "C" void prime_crescent();
@@ -143,6 +166,8 @@ int main() {
     reflect_point_across_x_axis();
     count_components_union_find();
     count_knight_minimum_moves();
+    hash_djb2_string();
+    multiply_carryless_gf2();
     frost_orbit();
     prime_crescent();
     return subtle_harbor();
