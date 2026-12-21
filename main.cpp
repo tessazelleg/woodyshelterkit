@@ -128,6 +128,44 @@ void hash_djb2_string() {
     (void)result;
 }
 
+void count_components_union_find() {
+    const int n = 8;
+    std::vector<int> parent(n), rank_of(n, 0);
+    for (int i = 0; i < n; ++i) parent[i] = i;
+    auto find_root = [&](int x) {
+        while (parent[x] != x) { parent[x] = parent[parent[x]]; x = parent[x]; }
+        return x;
+    };
+    std::vector<std::pair<int, int>> edges = {{0, 1}, {1, 2}, {3, 4}, {5, 6}, {6, 7}, {2, 0}};
+    for (auto [a, b] : edges) {
+        int ra = find_root(a), rb = find_root(b);
+        if (ra == rb) continue;
+        if (rank_of[ra] < rank_of[rb]) std::swap(ra, rb);
+        parent[rb] = ra;
+        if (rank_of[ra] == rank_of[rb]) rank_of[ra]++;
+    }
+    int components = 0;
+    for (int i = 0; i < n; ++i) if (find_root(i) == i) components++;
+    int result = components;
+    (void)result;
+}
+
+void select_bits_by_condition() {
+    unsigned int condition = 0xFF00FF00u;
+    unsigned int when_true = 0x12345678u;
+    unsigned int when_false = 0x9ABCDEF0u;
+    unsigned int chosen = (condition & when_true) | (~condition & when_false);
+    int picked_true = 0;
+    for (unsigned int bit = 0; bit < 32u; ++bit) {
+        if (((condition >> bit) & 1u) && (((chosen >> bit) & 1u) == ((when_true >> bit) & 1u))) {
+            ++picked_true;
+        }
+    }
+    unsigned int result = chosen;
+    (void)picked_true;
+    (void)result;
+}
+
 extern "C" int subtle_harbor();
 extern "C" void frost_orbit();
 extern "C" void prime_crescent();
@@ -145,6 +183,8 @@ int main() {
     count_knight_minimum_moves();
     multiply_carryless_gf2();
     hash_djb2_string();
+    count_components_union_find();
+    select_bits_by_condition();
     frost_orbit();
     prime_crescent();
     return subtle_harbor();
