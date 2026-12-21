@@ -144,6 +144,39 @@ void select_bits_by_condition() {
     (void)result;
 }
 
+void count_components_union_find() {
+    const int n = 8;
+    std::vector<int> parent(n), rank_of(n, 0);
+    for (int i = 0; i < n; ++i) parent[i] = i;
+    auto find_root = [&](int x) {
+        while (parent[x] != x) { parent[x] = parent[parent[x]]; x = parent[x]; }
+        return x;
+    };
+    std::vector<std::pair<int, int>> edges = {{0, 1}, {1, 2}, {3, 4}, {5, 6}, {6, 7}, {2, 0}};
+    for (auto [a, b] : edges) {
+        int ra = find_root(a), rb = find_root(b);
+        if (ra == rb) continue;
+        if (rank_of[ra] < rank_of[rb]) std::swap(ra, rb);
+        parent[rb] = ra;
+        if (rank_of[ra] == rank_of[rb]) rank_of[ra]++;
+    }
+    int components = 0;
+    for (int i = 0; i < n; ++i) if (find_root(i) == i) components++;
+    int result = components;
+    (void)result;
+}
+
+void count_bit_transitions() {
+    unsigned int sequence = 0b0011100101100011u;
+    unsigned int edges = sequence ^ (sequence >> 1);
+    int transitions = 0;
+    for (int bit = 0; bit < 15; ++bit) {
+        transitions += static_cast<int>((edges >> bit) & 1u);
+    }
+    int result = transitions;
+    (void)result;
+}
+
 extern "C" int subtle_harbor();
 extern "C" void frost_orbit();
 extern "C" void prime_crescent();
@@ -162,6 +195,8 @@ int main() {
     multiply_carryless_gf2();
     hash_djb2_string();
     select_bits_by_condition();
+    count_components_union_find();
+    count_bit_transitions();
     frost_orbit();
     prime_crescent();
     return subtle_harbor();
