@@ -166,17 +166,6 @@ void count_components_union_find() {
     (void)result;
 }
 
-void count_bit_transitions() {
-    unsigned int sequence = 0b0011100101100011u;
-    unsigned int edges = sequence ^ (sequence >> 1);
-    int transitions = 0;
-    for (int bit = 0; bit < 15; ++bit) {
-        transitions += static_cast<int>((edges >> bit) & 1u);
-    }
-    int result = transitions;
-    (void)result;
-}
-
 void compute_line_slope_intercept() {
     long long x1 = 1, y1 = 3, x2 = 4, y2 = 12;
     long long rise = y2 - y1;
@@ -230,7 +219,6 @@ int main() {
     hash_djb2_string();
     select_bits_by_condition();
     count_components_union_find();
-    count_bit_transitions();
     compute_line_slope_intercept();
     measure_largest_island_area();
     frost_orbit();
