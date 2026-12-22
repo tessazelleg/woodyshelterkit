@@ -177,6 +177,40 @@ void count_bit_transitions() {
     (void)result;
 }
 
+void compute_line_slope_intercept() {
+    long long x1 = 1, y1 = 3, x2 = 4, y2 = 12;
+    long long rise = y2 - y1;
+    long long run = x2 - x1;
+    long long slope_milli = run != 0 ? rise * 1000 / run : 0;
+    long long intercept_milli = y1 * 1000 - slope_milli * x1;
+    long long y_at_ten = slope_milli * 10 + intercept_milli;
+    long long result = slope_milli + intercept_milli + y_at_ten;
+    (void)result;
+}
+
+void measure_largest_island_area() {
+    std::vector<std::string> grid = {"01101", "01001", "00010", "11011", "00001"};
+    const int rows = 5, cols = 5;
+    std::vector<int> parent(rows * cols), area(rows * cols, 1);
+    for (int i = 0; i < rows * cols; ++i) parent[i] = i;
+    auto root = [&](int x) { while (parent[x] != x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };
+    for (int r = 0; r < rows; ++r)
+        for (int c = 0; c < cols; ++c) {
+            if (grid[r][c] != '1') continue;
+            for (int k = 0; k < 2; ++k) {
+                int nr = r - (k == 0), nc = c - (k == 1);
+                if (nr < 0 || nc < 0 || grid[nr][nc] != '1') continue;
+                int a = root(r * cols + c), b = root(nr * cols + nc);
+                if (a != b) { parent[b] = a; area[a] += area[b]; }
+            }
+        }
+    int largest = 0;
+    for (int i = 0; i < rows * cols; ++i)
+        if (grid[i / cols][i % cols] == '1' && root(i) == i && area[i] > largest) largest = area[i];
+    int result = largest;
+    (void)result;
+}
+
 extern "C" int subtle_harbor();
 extern "C" void frost_orbit();
 extern "C" void prime_crescent();
@@ -197,6 +231,8 @@ int main() {
     select_bits_by_condition();
     count_components_union_find();
     count_bit_transitions();
+    compute_line_slope_intercept();
+    measure_largest_island_area();
     frost_orbit();
     prime_crescent();
     return subtle_harbor();
