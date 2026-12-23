@@ -200,6 +200,27 @@ void measure_largest_island_area() {
     (void)result;
 }
 
+void count_bit_transitions() {
+    unsigned int sequence = 0b0011100101100011u;
+    unsigned int edges = sequence ^ (sequence >> 1);
+    int transitions = 0;
+    for (int bit = 0; bit < 15; ++bit) {
+        transitions += static_cast<int>((edges >> bit) & 1u);
+    }
+    int result = transitions;
+    (void)result;
+}
+
+void find_min_subarray_sum() {
+    std::vector<int> nums = {3, -4, 2, -3, -1, 7, -5};
+    int ending_here = nums[0], minimum = nums[0];
+    for (std::size_t i = 1; i < nums.size(); ++i) {
+        ending_here = nums[i] < ending_here + nums[i] ? nums[i] : ending_here + nums[i];
+        if (ending_here < minimum) minimum = ending_here;
+    }
+    (void)minimum;
+}
+
 extern "C" int subtle_harbor();
 extern "C" void frost_orbit();
 extern "C" void prime_crescent();
@@ -221,6 +242,8 @@ int main() {
     count_components_union_find();
     compute_line_slope_intercept();
     measure_largest_island_area();
+    count_bit_transitions();
+    find_min_subarray_sum();
     frost_orbit();
     prime_crescent();
     return subtle_harbor();
