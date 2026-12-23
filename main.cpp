@@ -144,28 +144,6 @@ void select_bits_by_condition() {
     (void)result;
 }
 
-void count_components_union_find() {
-    const int n = 8;
-    std::vector<int> parent(n), rank_of(n, 0);
-    for (int i = 0; i < n; ++i) parent[i] = i;
-    auto find_root = [&](int x) {
-        while (parent[x] != x) { parent[x] = parent[parent[x]]; x = parent[x]; }
-        return x;
-    };
-    std::vector<std::pair<int, int>> edges = {{0, 1}, {1, 2}, {3, 4}, {5, 6}, {6, 7}, {2, 0}};
-    for (auto [a, b] : edges) {
-        int ra = find_root(a), rb = find_root(b);
-        if (ra == rb) continue;
-        if (rank_of[ra] < rank_of[rb]) std::swap(ra, rb);
-        parent[rb] = ra;
-        if (rank_of[ra] == rank_of[rb]) rank_of[ra]++;
-    }
-    int components = 0;
-    for (int i = 0; i < n; ++i) if (find_root(i) == i) components++;
-    int result = components;
-    (void)result;
-}
-
 void compute_line_slope_intercept() {
     long long x1 = 1, y1 = 3, x2 = 4, y2 = 12;
     long long rise = y2 - y1;
@@ -200,17 +178,6 @@ void measure_largest_island_area() {
     (void)result;
 }
 
-void count_bit_transitions() {
-    unsigned int sequence = 0b0011100101100011u;
-    unsigned int edges = sequence ^ (sequence >> 1);
-    int transitions = 0;
-    for (int bit = 0; bit < 15; ++bit) {
-        transitions += static_cast<int>((edges >> bit) & 1u);
-    }
-    int result = transitions;
-    (void)result;
-}
-
 void find_min_subarray_sum() {
     std::vector<int> nums = {3, -4, 2, -3, -1, 7, -5};
     int ending_here = nums[0], minimum = nums[0];
@@ -239,10 +206,8 @@ int main() {
     multiply_carryless_gf2();
     hash_djb2_string();
     select_bits_by_condition();
-    count_components_union_find();
     compute_line_slope_intercept();
     measure_largest_island_area();
-    count_bit_transitions();
     find_min_subarray_sum();
     frost_orbit();
     prime_crescent();
