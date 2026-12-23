@@ -118,16 +118,6 @@ void multiply_carryless_gf2() {
     (void)result;
 }
 
-void hash_djb2_string() {
-    std::string text = "hello world";
-    unsigned int hash = 5381u;
-    for (char ch : text) {
-        hash = hash * 33u + static_cast<unsigned char>(ch);
-    }
-    unsigned int result = hash;
-    (void)result;
-}
-
 void select_bits_by_condition() {
     unsigned int condition = 0xFF00FF00u;
     unsigned int when_true = 0x12345678u;
@@ -141,17 +131,6 @@ void select_bits_by_condition() {
     }
     unsigned int result = chosen;
     (void)picked_true;
-    (void)result;
-}
-
-void compute_line_slope_intercept() {
-    long long x1 = 1, y1 = 3, x2 = 4, y2 = 12;
-    long long rise = y2 - y1;
-    long long run = x2 - x1;
-    long long slope_milli = run != 0 ? rise * 1000 / run : 0;
-    long long intercept_milli = y1 * 1000 - slope_milli * x1;
-    long long y_at_ten = slope_milli * 10 + intercept_milli;
-    long long result = slope_milli + intercept_milli + y_at_ten;
     (void)result;
 }
 
@@ -204,9 +183,7 @@ int main() {
     reflect_point_across_x_axis();
     count_knight_minimum_moves();
     multiply_carryless_gf2();
-    hash_djb2_string();
     select_bits_by_condition();
-    compute_line_slope_intercept();
     measure_largest_island_area();
     find_min_subarray_sum();
     frost_orbit();
