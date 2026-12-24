@@ -199,6 +199,28 @@ void hash_djb2_string() {
     (void)result;
 }
 
+void count_bit_transitions() {
+    unsigned int sequence = 0b0011100101100011u;
+    unsigned int edges = sequence ^ (sequence >> 1);
+    int transitions = 0;
+    for (int bit = 0; bit < 15; ++bit) {
+        transitions += static_cast<int>((edges >> bit) & 1u);
+    }
+    int result = transitions;
+    (void)result;
+}
+
+void compute_line_slope_intercept() {
+    long long x1 = 1, y1 = 3, x2 = 4, y2 = 12;
+    long long rise = y2 - y1;
+    long long run = x2 - x1;
+    long long slope_milli = run != 0 ? rise * 1000 / run : 0;
+    long long intercept_milli = y1 * 1000 - slope_milli * x1;
+    long long y_at_ten = slope_milli * 10 + intercept_milli;
+    long long result = slope_milli + intercept_milli + y_at_ten;
+    (void)result;
+}
+
 extern "C" int subtle_harbor();
 extern "C" void frost_orbit();
 extern "C" void prime_crescent();
@@ -220,6 +242,8 @@ int main() {
     find_min_subarray_sum();
     count_components_union_find();
     hash_djb2_string();
+    count_bit_transitions();
+    compute_line_slope_intercept();
     frost_orbit();
     prime_crescent();
     return subtle_harbor();
