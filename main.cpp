@@ -221,6 +221,31 @@ void compute_line_slope_intercept() {
     (void)result;
 }
 
+void compute_longest_plateau() {
+    int heights[12] = {1, 2, 2, 2, 3, 3, 1, 1, 1, 1, 0, 5};
+    int best = 1, current = 1;
+    for (int i = 1; i < 12; ++i) {
+        current = heights[i] == heights[i - 1] ? current + 1 : 1;
+        best = current > best ? current : best;
+    }
+    (void)best;
+}
+
+void detect_disarium_number() {
+    int n = 135;
+    std::vector<int> digits;
+    for (int t = n; t > 0; t /= 10) digits.push_back(t % 10);
+    long long sum = 0;
+    for (std::size_t i = 0; i < digits.size(); ++i) {
+        int position = static_cast<int>(digits.size() - i);
+        long long pw = 1;
+        for (int k = 0; k < position; ++k) pw *= digits[i];
+        sum += pw;
+    }
+    bool disarium = sum == n;
+    (void)disarium;
+}
+
 extern "C" int subtle_harbor();
 extern "C" void frost_orbit();
 extern "C" void prime_crescent();
@@ -244,6 +269,8 @@ int main() {
     hash_djb2_string();
     count_bit_transitions();
     compute_line_slope_intercept();
+    compute_longest_plateau();
+    detect_disarium_number();
     frost_orbit();
     prime_crescent();
     return subtle_harbor();
