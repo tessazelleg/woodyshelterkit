@@ -283,6 +283,40 @@ void scan_string_literals_lexer() {
     (void)result;
 }
 
+void compute_max_row_sum_norm() {
+    std::vector<std::vector<int>> m = {{1, -2, 3}, {4, 5, -6}, {-7, 0, 2}};
+    int infinity_norm = 0, one_norm = 0;
+    for (const auto& row : m) {
+        int s = 0;
+        for (int v : row) s += v < 0 ? -v : v;
+        if (s > infinity_norm) infinity_norm = s;
+    }
+    for (std::size_t c = 0; c < m[0].size(); ++c) {
+        int s = 0;
+        for (const auto& row : m) s += row[c] < 0 ? -row[c] : row[c];
+        if (s > one_norm) one_norm = s;
+    }
+    int result = infinity_norm * 100 + one_norm;
+    (void)result;
+}
+
+void validate_utf8_sequence() {
+    std::vector<unsigned int> bytes = {0x48u, 0xC3u, 0xA9u, 0xE2u, 0x82u, 0xACu, 0xFFu};
+    bool valid = true;
+    std::size_t i = 0;
+    while (i < bytes.size() && valid) {
+        unsigned int lead = bytes[i];
+        std::size_t extra = lead < 0x80u ? 0 : (lead >> 5) == 0x6u ? 1 : (lead >> 4) == 0xEu ? 2 : (lead >> 3) == 0x1Eu ? 3 : 9;
+        if (extra == 9 || i + extra >= bytes.size()) { valid = false; break; }
+        for (std::size_t k = 1; k <= extra; ++k) {
+            if ((bytes[i + k] & 0xC0u) != 0x80u) valid = false;
+        }
+        i += extra + 1;
+    }
+    int result = valid ? 1 : 0;
+    (void)result;
+}
+
 extern "C" int subtle_harbor();
 extern "C" void frost_orbit();
 extern "C" void prime_crescent();
@@ -310,6 +344,8 @@ int main() {
     detect_disarium_number();
     test_circle_contains_circle();
     scan_string_literals_lexer();
+    compute_max_row_sum_norm();
+    validate_utf8_sequence();
     frost_orbit();
     prime_crescent();
     return subtle_harbor();
