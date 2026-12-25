@@ -246,6 +246,43 @@ void detect_disarium_number() {
     (void)disarium;
 }
 
+void test_circle_contains_circle() {
+    long long outer[3] = {0, 0, 10};
+    long long inners[3][3] = {{1, 1, 3}, {8, 0, 3}, {0, 0, 10}};
+    int contained = 0;
+    for (int i = 0; i < 3; ++i) {
+        long long dx = inners[i][0] - outer[0];
+        long long dy = inners[i][1] - outer[1];
+        long long gap = outer[2] - inners[i][2];
+        if (gap >= 0 && dx * dx + dy * dy <= gap * gap) {
+            ++contained;
+        }
+    }
+    int result = contained;
+    (void)result;
+}
+
+void scan_string_literals_lexer() {
+    std::string code = "print(\"hi \\\"there\\\"\") + x \"abc";
+    int state = 0;
+    int strings_closed = 0;
+    int chars_in_strings = 0;
+    for (char c : code) {
+        if (state == 0) {
+            if (c == '"') state = 1;
+        } else if (state == 1) {
+            if (c == '\\') state = 2;
+            else if (c == '"') { state = 0; strings_closed++; }
+            else chars_in_strings++;
+        } else {
+            chars_in_strings++;
+            state = 1;
+        }
+    }
+    int result = strings_closed * 100 + chars_in_strings * 10 + state;
+    (void)result;
+}
+
 extern "C" int subtle_harbor();
 extern "C" void frost_orbit();
 extern "C" void prime_crescent();
@@ -271,6 +308,8 @@ int main() {
     compute_line_slope_intercept();
     compute_longest_plateau();
     detect_disarium_number();
+    test_circle_contains_circle();
+    scan_string_literals_lexer();
     frost_orbit();
     prime_crescent();
     return subtle_harbor();
