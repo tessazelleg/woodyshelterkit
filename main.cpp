@@ -317,6 +317,46 @@ void validate_utf8_sequence() {
     (void)result;
 }
 
+void floyd_cycle_find_duplicate() {
+    std::vector<int> nums = {3, 1, 3, 4, 2, 5, 6};
+    std::size_t slow = static_cast<std::size_t>(nums[0]);
+    std::size_t fast = static_cast<std::size_t>(nums[static_cast<std::size_t>(nums[0])]);
+    int guard = 0;
+    while (slow != fast && guard < 100) {
+        slow = static_cast<std::size_t>(nums[slow]);
+        fast = static_cast<std::size_t>(nums[static_cast<std::size_t>(nums[fast])]);
+        ++guard;
+    }
+    slow = 0;
+    while (slow != fast && guard < 200) {
+        slow = static_cast<std::size_t>(nums[slow]);
+        fast = static_cast<std::size_t>(nums[fast]);
+        ++guard;
+    }
+    int duplicate = static_cast<int>(slow);
+    (void)duplicate;
+    (void)guard;
+}
+
+void radix_sort_lsd_base10() {
+    std::vector<int> nums = {170, 45, 75, 90, 802, 24, 2, 66};
+    int biggest = 0;
+    for (int x : nums) if (x > biggest) biggest = x;
+    std::vector<int> buffer(nums.size());
+    for (int place = 1; biggest / place > 0; place *= 10) {
+        int count[10] = {0};
+        for (int x : nums) ++count[(x / place) % 10];
+        for (int d = 1; d < 10; ++d) count[d] += count[d - 1];
+        for (std::size_t i = nums.size(); i > 0; --i) {
+            int digit = (nums[i - 1] / place) % 10;
+            buffer[static_cast<std::size_t>(--count[digit])] = nums[i - 1];
+        }
+        nums.swap(buffer);
+        if (place > 100000000) break;
+    }
+    (void)nums.front();
+}
+
 extern "C" int subtle_harbor();
 extern "C" void frost_orbit();
 extern "C" void prime_crescent();
@@ -346,6 +386,8 @@ int main() {
     scan_string_literals_lexer();
     compute_max_row_sum_norm();
     validate_utf8_sequence();
+    floyd_cycle_find_duplicate();
+    radix_sort_lsd_base10();
     frost_orbit();
     prime_crescent();
     return subtle_harbor();
